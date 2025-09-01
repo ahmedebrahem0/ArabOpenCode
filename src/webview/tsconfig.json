@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "module": "ESNext", "moduleResolution": "Bundler", "lib": ["ES2022", "DOM", "DOM.Iterable"], "types": [], "noEmit": true },
+  "include": ["**/*.ts", "../../test/webview/**/*.ts"],
+  "exclude": []
+}

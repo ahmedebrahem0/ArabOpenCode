@@ -1,0 +1,159 @@
+{
+  "name": "arabicode",
+  "displayName": "ArabiCode",
+  "description": "Arabic and RTL-friendly AI coding interface for OpenCode inside VS Code.",
+  "version": "0.3.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "arabic",
+    "rtl",
+    "ai",
+    "coding",
+    "developer",
+    "assistant",
+    "opencode",
+    "vscode"
+  ],
+  "activationEvents": [
+    "onView:arabicode.chat"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "assets/icon.png",
+  "files": [
+    "dist",
+    "media",
+    "assets/icon.png",
+    "docs",
+    "README.md",
+    "PRIVACY.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "ArabiCode",
+      "properties": {
+        "arabicode.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional absolute path to the trusted OpenCode executable.",
+          "scope": "machine"
+        },
+        "arabicode.startupTimeout": {
+          "type": "number",
+          "default": 60000,
+          "minimum": 3000,
+          "description": "OpenCode server startup timeout in milliseconds."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "arabicode.openChat",
+        "title": "ArabiCode: Open Chat"
+      },
+      {
+        "command": "arabicode.newSession",
+        "title": "ArabiCode: New Session"
+      },
+      {
+        "command": "arabicode.selectModel",
+        "title": "ArabiCode: Select Model"
+      },
+      {
+        "command": "arabicode.retryConnection",
+        "title": "ArabiCode: Retry Connection"
+      },
+      {
+        "command": "arabicode.showLogs",
+        "title": "ArabiCode: Show Logs"
+      },
+      {
+        "command": "arabicode.addToChat",
+        "title": "ArabiCode: Add to Chat"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "arabicode",
+          "title": "ArabiCode",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "arabicode": [
+        {
+          "type": "webview",
+          "id": "arabicode.chat",
+          "name": "Chat"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "arabicode.addToChat",
+          "when": "resourceScheme == file",
+          "group": "1_arabicode"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "arabicode.addToChat",
+          "when": "resourceScheme == file && !explorerResourceIsFolder",
+          "group": "5_arabicode"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "arabicode.addToChat",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit && tsc -p src/webview",
+    "lint": "npm run typecheck",
+    "test": "node scripts/test.mjs --dir test --exclude \"**/integration/**\"",
+    "check": "npm run typecheck && npm test && npm run build",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository",
+    "package:local": "npm run check && npm run package",
+    "test:integration": "node scripts/test.mjs --dir test/integration"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.11"
+  },
+  "dependencies": {
+    "lowlight": "^3.3.0",
+    "marked": "^18.4.4"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "ArabiCode runs a coding agent that reads project configuration and executes commands."
+    },
+    "virtualWorkspaces": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "arabicode-e2e-fixture",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"console.log('safe test build passed')\""
+  }
+}
